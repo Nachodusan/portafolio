@@ -794,6 +794,9 @@ ul { list-style: none; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+  /* la itálica es sintética: inclina la última letra fuera de su caja y el
+     gradiente recortado al texto la dejaba cortada ("AI" perdía la I). */
+  padding-right: 0.2em;
 }
 @keyframes heroReveal {
   to { transform: translateY(0); }
@@ -1203,7 +1206,10 @@ ul { list-style: none; }
   font-size: 0.78rem;
   transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
+.case__ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.case__cta--solid { background: var(--ink); color: var(--ink-paper); border-color: var(--ink); }
 .case__cta:hover { background: var(--ink); color: var(--ink-paper); border-color: var(--ink); }
+.case__cta--solid:hover { background: transparent; color: var(--ink); }
 .case__cta svg { width: 14px; height: 14px; transition: transform var(--transition); }
 .case__cta:hover svg { transform: translate(2px, -2px); }
 

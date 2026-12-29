@@ -462,11 +462,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Chat
   const chatArea = document.getElementById('chat-msg-area');
   const chatChoices = document.querySelectorAll('.sim-chat-choice-btn');
+  // Las respuestas viven en i18n.js (phone.chat.ans.*) para salir en el idioma activo;
+  // estas quedan como respaldo si el diccionario no cargó.
   const chatAnswers = {
-    fav: "Mi stack preferido para producción es Next.js + Tailwind CSS en el front, Node.js + NestJS para microservicios del backend, y PostgreSQL como base de datos por su solidez. Me encanta TypeScript en todo el flujo.",
-    projs: "Busco colaborar en proyectos desafiantes: plataformas SaaS escalables, aplicaciones móviles híbridas complejas (Flutter/Kotlin) y desarrollos que integren IoT e IA para automatizar flujos del mundo real.",
-    avail: "¡Sí, estoy disponible! Podemos agendar una videollamada para analizar los requerimientos de tu proyecto o conversar sobre alianzas freelance. Escríbeme a nachodusan@gmail.com o usa el formulario aquí."
+    fav: "En producción uso React en el front, Node.js con Fastify o Python con FastAPI en el backend, y PostgreSQL como base de datos. En móvil trabajo nativo, con SwiftUI y Jetpack Compose.",
+    projs: "Busco un rol remoto donde aportar a un equipo: aplicaciones web y móviles completas, y productos que sumen IA de forma práctica, como RAG, servidores MCP o modelos locales.",
+    avail: "¡Sí, estoy disponible! Busco un rol remoto y también converso sobre proyectos freelance. Escríbeme a nachodusan@gmail.com o usa el formulario aquí."
   };
+  function chatAnswer(key) {
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+    const t = (typeof dict !== 'undefined' && dict[lang]) || {};
+    return t['phone.chat.ans.' + key] || chatAnswers[key];
+  }
   function appendChatBubble(text, sender) {
     const bubble = document.createElement('div');
     bubble.className = `sim-chat-bubble ${sender}`;
@@ -486,7 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const typing = appendChatBubble('Tipeando…', 'dusan typing');
         setTimeout(() => {
           typing.remove();
-          appendChatBubble(chatAnswers[key], 'dusan');
+          appendChatBubble(chatAnswer(key), 'dusan');
         }, 1200);
       }, 500);
     });

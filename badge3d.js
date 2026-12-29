@@ -1036,11 +1036,11 @@ function buildCardTextures() {
   // role lines
   f.fillStyle = '#B5B5BD';
   f.font = '500 16px "JetBrains Mono", monospace';
-  f.fillText('AI TRAINER · LLM EVALS', W/2, 424);
-  f.fillText('+ ON-DEVICE ENGINEER', W/2, 446);
+  f.fillText('FULL STACK DEVELOPER', W/2, 424);
+  f.fillText('+ APPLIED AI', W/2, 446);
   f.font = '500 13px "JetBrains Mono", monospace';
-  f.fillText('EVALS · RAG · ON-DEVICE INFERENCE', W/2, 474);
-  f.fillText('PYTHON · SWIFT · TYPESCRIPT · MLX', W/2, 494);
+  f.fillText('WEB · MOBILE · BACKEND · AI', W/2, 474);
+  f.fillText('REACT · NODE · PYTHON · SWIFT · KOTLIN', W/2, 494);
 
   // mini QR
   drawQR(f, 36, 540, 96);
@@ -1237,7 +1237,7 @@ function buildRibbonTexture() {
   const steps = [
     '</>  DUSAN',
     '•  •  •',
-    'LLM EVALS',
+    'FULL STACK',
     '•  •  •',
   ];
   const spacing = H / steps.length;
